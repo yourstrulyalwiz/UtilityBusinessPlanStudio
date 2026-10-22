@@ -59,9 +59,10 @@ export async function renderPptx(m: Model): Promise<{ buffer: Buffer; slideCount
     s.addText(`${m.utility.name} · ${m.period.label} · ${n}`, { x: M, y: 7.0, w: 5.2, h: 0.3, fontFace: T.font, fontSize: F.small, color: col, margin: 0, valign: "middle" });
     if (sources.length) s.addText(fitText(`Source: ${Array.from(new Set(sources)).join("; ")}`, 7.0, 0.3, F.small - 1).text, { x: SW - M - 7.0, y: 7.0, w: 7.0, h: 0.3, fontFace: T.font, fontSize: F.small - 1, color: col, margin: 0, align: "right", valign: "middle" });
   };
-  const finish = (s: Slide, b: Budget | null, items: string[]) => {
+  const finish = (s: Slide, b: Budget | null, items: string[], full = false) => {
     words.push(b ? b.used : 0);
-    const list = Array.from(new Set(items.filter(Boolean))).slice(0, 5);
+    const all = Array.from(new Set(items.filter(Boolean)));
+    const list = full ? all : all.slice(0, 5);
     const pad = [`Scenario: ${m.scenario.name}. ${m.scenario.note}`, `Plan period ${m.period.label}; version ${m.version}, ${m.date}.`, `${m.missing.length} data items are still needed across the plan.`];
     for (const p of pad) if (list.length < 3) list.push(p);
     s.addNotes(list.map((x) => `- ${x}`).join("\n"));
@@ -267,7 +268,11 @@ export async function renderPptx(m: Model): Promise<{ buffer: Buffer; slideCount
     const cs = [m.tariff.chart ? { c: m.tariff.chart, h: "Average tariff" } : null, m.tariff.bills ? { c: m.tariff.bills, h: "Monthly bill" } : null].filter(Boolean) as { c: Chart; h: string }[];
     cs.forEach(({ c, h }, i) => chart(s, c, M + i * (half + 0.4), 1.8, cs.length === 1 ? CW : half, 5.0, b, nts, { heading: h }));
     footer(s, cs.map((x) => x.c.source));
-    finish(s, b, [...nts, ...m.tariff.notes]);
+    const simulation=m.annexes.find(a=>a.id==="tariff-simulation");
+    finish(s, b, [...nts, ...m.tariff.notes,
+      ...(simulation?.lines??[]),
+      ...(simulation?.tables??[]).flatMap(t=>[t.title,t.head.join(" | "),...t.rows.map(row=>row.join(" | "))]),
+    ],true);
   }
   /* Decisions needed and next steps */
   {

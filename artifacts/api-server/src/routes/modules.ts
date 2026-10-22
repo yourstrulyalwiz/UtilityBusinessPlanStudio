@@ -5,6 +5,7 @@ import { z } from "zod/v4";
 import * as api from "@workspace/api-zod";
 import { actor, accessibleUtility, uuid, HttpError, writeAudit } from "../lib/studio";
 import { moduleWorkflow } from "../lib/module-workflow";
+import {selectedTariff,tariffContext,hash} from "../lib/tariff-service";
 import { moduleProgress, moduleReady, coreFields, sourceNames } from "../lib/module-definitions";
 import {baselineSchema} from "../lib/baseline-validation";
 import {strategySchema,strategyReady} from "../lib/strategy";
@@ -57,6 +58,16 @@ router.post("/plans/:id/modules/:number",async(req,res)=>{
     if(!row)throw new HttpError(404,"Module not found.");
     if(row.updatedAt.toISOString()!==input.updatedAt)throw new HttpError(409,"This module changed in another session. Your draft was not saved. Reload the latest version before retrying.");
     let status=row.status,data=row.data;
+    // A complete selected simulation can satisfy M6 readiness without overwriting raw source fields.
+    let reviewedTariff=null;
+    if([6,8].includes(number)&&["submit","approve"].includes(input.action)){
+      const tariff=await tariffContext(p,id,tx);
+      const selected=tariff.settings.filter(s=>s.selectedRunId);
+      if(tariff.settings.length&&!selected.length)throw new HttpError(409,"Review and select a tariff run before submitting or approving this module.");
+      for(const s of selected)reviewedTariff=await selectedTariff(p,id,s.scenarioCode,tx);
+      if(number===6&&reviewedTariff&&input.data&&hash(input.data)!==hash(row.data))
+        throw new HttpError(409,"Save tariff source edits first, then recalculate and select a current run before submitting.");
+    }
     if(input.action==="save"||input.action==="submit"){
       if(["ready_for_review","approved"].includes(status))throw new HttpError(409,"Return or reopen this module before editing.");
       data=input.data??data;safeContent(data);if(input.scenarios)safeContent(input.scenarios);
@@ -74,7 +85,7 @@ router.post("/plans/:id/modules/:number",async(req,res)=>{
         if(input.action==="submit"&&!result.valid)throw new HttpError(400,result.issues.filter(i=>i.severity==="error").map(i=>i.message).join(" "));
         if(input.action==="submit"&&!moduleReady(1,data))throw new HttpError(400,"Enter at least one baseline variable before submitting.");
       }
-      if(input.action==="submit"&&!moduleReady(number,data))throw new HttpError(400,`Add the core module information before submitting: ${coreFields[number].join(", ").replaceAll("_"," ")}. Missing-value notes and citations do not count as content.`);
+      if(input.action==="submit"&&!reviewedTariff&&!moduleReady(number,data))throw new HttpError(400,`Add the core module information before submitting: ${coreFields[number].join(", ").replaceAll("_"," ")}. Missing-value notes and citations do not count as content.`);
       status=input.action==="submit"?"ready_for_review":"in_progress";
       if(number===1&&input.scenarios!==undefined)await tx.update(modulePlans).set({scenarios:input.scenarios}).where(eq(modulePlans.planId,id));
     }else if(input.action==="approve"){

@@ -10,6 +10,21 @@
     }
   ],
   "paths": {
+    "/plans/{id}/tariff": {
+      "get":{"operationId":"getTariffStudio","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Scenario settings, source defaults, evidence and immutable runs","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffStudio"}}}}}}
+    },
+    "/plans/{id}/tariff/settings": {
+      "put":{"operationId":"saveTariffSettings","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffSettingsInput"}}}},"responses":{"200":{"description":"Saved version","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffStudio"}}}}}}
+    },
+    "/plans/{id}/tariff/preview": {
+      "post":{"operationId":"previewTariff","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffSettingsInput"}}}},"responses":{"200":{"description":"Non-persistent result","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}}
+    },
+    "/plans/{id}/tariff/runs": {
+      "post":{"operationId":"createTariffRun","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffRunInput"}}}},"responses":{"200":{"description":"Immutable run saved","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffStudio"}}}}}}
+    },
+    "/plans/{id}/tariff/select": {
+      "post":{"operationId":"selectTariffRun","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffSelection"}}}},"responses":{"200":{"description":"Run reviewed and selected","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TariffStudio"}}}}}}
+    },
     "/plans/{id}/outputs": {
       "get": {
         "operationId": "getPlanOutputs",
@@ -929,6 +944,15 @@
   },
   "components": {
     "schemas": {
+      "TariffSettingsInput":{"type":"object","required":["scenarioCode","version","sourceHash","inputs"],"properties":{"scenarioCode":{"type":"string"},"version":{"type":"integer"},"sourceHash":{"type":"string"},"inputs":{"type":"object","additionalProperties":true}}},
+      "TariffRunInput":{"type":"object","required":["scenarioCode","version","sourceHash"],"properties":{"scenarioCode":{"type":"string"},"version":{"type":"integer"},"sourceHash":{"type":"string"}}},
+      "TariffSelection":{"type":"object","required":["runId","version"],"properties":{"runId":{"type":"string"},"version":{"type":"integer"}}},
+      "TariffStudio":{"type":"object","required":["scenarios","runs","sourceHash","canEdit","canReview","locked","reference","diagnostics","sourceData"],"properties":{
+        "scenarios":{"type":"array","items":{"type":"object","required":["code","name","version","inputs","selectedRunId"],"properties":{"code":{"type":"string"},"name":{"type":"string"},"version":{"type":"integer"},"inputs":{"type":"object","additionalProperties":true},"selectedRunId":{"type":["string","null"]}}}},
+        "runs":{"type":"array","items":{"type":"object","required":["id","scenarioCode","createdAt","engineVersion","stale","selected","inputs","results"],"properties":{"id":{"type":"string"},"scenarioCode":{"type":"string"},"createdAt":{"type":"string"},"engineVersion":{"type":"string"},"stale":{"type":"boolean"},"selected":{"type":"boolean"},"inputs":{"type":"object","additionalProperties":true},"results":{"type":"object","additionalProperties":true}}}},
+        "sourceHash":{"type":"string"},"canEdit":{"type":"boolean"},"canReview":{"type":"boolean"},"locked":{"type":"boolean"},
+        "reference":{"type":"array","items":{"type":"object","additionalProperties":true}},"diagnostics":{"type":"array","items":{"type":"string"}},"sourceData":{"type":"object","additionalProperties":true}
+      }},
       "PlanOutputRequest": {
         "type":"object","required":["format"],
         "properties":{"format":{"type":"string","enum":["docx","pdf","pptx"]},"scenarioCode":{"type":"string"}}

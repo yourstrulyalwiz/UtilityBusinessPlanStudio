@@ -13,6 +13,8 @@ The user requested importing the Tagbilaran TCWS plan and LGU waterworks indicat
 **Why:** The uploaded case has a different activity structure and explicitly records missing information and unresolved financial assumptions. Do not fill those gaps with invented data or unrelated demo values.
 
 ## Run & Operate
+ 
+- Tariff simulation methods, adapter boundaries, saved-run governance and export verification are documented in `docs/tariff-integration.md`. Test tariff arithmetic with `pnpm --filter @workspace/api-server run test:tariff`.
 
 - Use the managed `artifacts/api-server: API Server` and `artifacts/bp-studio: web` workflows.
 - Install all workspace dependencies with `pnpm install --frozen-lockfile`.

@@ -7,6 +7,7 @@ import { actor, accessibleUtility, utilityRows, uuid, HttpError, writeAudit } fr
 import { moduleWorkflow } from "../lib/module-workflow";
 import { ObjectStorageService, objectStorageClient } from "../lib/objectStorage";
 import { generateOutput, pdfAvailable } from "../lib/outputs";
+import {selectedTariff} from "../lib/tariff-service";
 
 const router: IRouter = Router();
 const storage = new ObjectStorageService();
@@ -49,6 +50,7 @@ router.post("/plans/:id/outputs", async (req, res) => {
         ? scenarios.find(s => s.code === input.scenarioCode)
         : scenarios.find(s => s.is_primary === true || s.primary === true || s.isPrimary === true) ?? scenarios.find(s => s.type === "base") ?? scenarios[0];
       if (!scenario) throw new HttpError(400, "Select an existing plan scenario.");
+      const tariffRun=await selectedTariff(person,id,String(scenario.code),tx);
       const [latest] = await tx.select().from(planOutputs).where(eq(planOutputs.planId, id)).orderBy(desc(planOutputs.version)).limit(1);
       const version = (latest?.version ?? 0) + 1;
       const createdAt = new Date();
@@ -63,6 +65,7 @@ router.post("/plans/:id/outputs", async (req, res) => {
         }
       }
       const generated = await generateOutput({
+        tariffRun,
         format: input.format, workflow, utility: { ...utilityRow, utilityLogo }, scenario,
         version, author: person.fullName, date: createdAt.toISOString(),
       });
@@ -75,6 +78,7 @@ router.post("/plans/:id/outputs", async (req, res) => {
         id: objectId, planId: id, version, format: input.format, filename: generated.filename,
         mime: generated.mime, objectPath: `/objects/${suffix}`, author: person.fullName,
         scenarioCode: String(scenario.code), scenarioName: String(scenario.name), createdAt,
+        tariffRunId:tariffRun?.id??null,
       }).returning();
       await writeAudit(tx, person, "Generated business plan output", "plan", id, { outputId: row.id, version, format: input.format, scenarioCode: row.scenarioCode }, utility.id);
       return row;

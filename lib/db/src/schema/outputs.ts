@@ -13,5 +13,6 @@ export const planOutputs = pgTable("plan_outputs", {
   author: text("author").notNull(),
   scenarioCode: text("scenario_code").notNull(),
   scenarioName: text("scenario_name").notNull(),
+  tariffRunId: uuid("tariff_run_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, t => [uniqueIndex("plan_output_version_unique").on(t.planId, t.version)]);

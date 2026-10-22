@@ -1,4 +1,5 @@
 import { Router, type IRouter } from "express";
+import tariffRouter from "./tariff";
 import healthRouter from "./health";
 import authRouter from "./auth";
 import portfolioRouter from "./portfolio";
@@ -12,6 +13,7 @@ import modulesRouter from "./modules";
 import outputsRouter from "./plan-outputs";
 
 const router: IRouter = Router();
+router.use(tariffRouter);
 
 router.use(healthRouter);
 router.use(testModeRouter);

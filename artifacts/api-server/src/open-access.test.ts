@@ -29,6 +29,9 @@ test("open access is opt-in; closed mode ignores preview cookies and restores AP
       const absentPlan="00000000-0000-4000-8000-000000000000";
       assert.equal((await fetch(`${base}/plans/${absentPlan}/workflow`)).status,enabled?404:401);
       assert.equal((await fetch(`${base}/plans/${absentPlan}/modules`)).status,enabled?404:401);
+      assert.equal((await fetch(`${base}/plans/${absentPlan}/tariff`)).status,enabled?404:401);
+      if(!enabled)for(const [suffix,method] of [["settings","PUT"],["preview","POST"],["runs","POST"],["select","POST"]])
+        assert.equal((await fetch(`${base}/plans/${absentPlan}/tariff/${suffix}`,{method,headers:{"Content-Type":"application/json"},body:"{}"})).status,401);
       assert.equal((await fetch(`${base}/plans/${absentPlan}/legacy-copy`)).status,enabled?404:401);
        assert.equal((await fetch(`${base}/plans/${absentPlan}/outputs`)).status,enabled?404:401);
        assert.equal((await fetch(`${base}/plans/${absentPlan}/outputs/${absentPlan}/download`)).status,enabled?404:401);

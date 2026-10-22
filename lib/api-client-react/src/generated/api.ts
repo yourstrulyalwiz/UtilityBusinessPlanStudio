@@ -49,12 +49,17 @@ import type {
   PlanDeletion,
   PlanOutput,
   PlanOutputRequest,
+  PreviewTariff200,
   Profile,
   RequestDecision,
   RequestInput,
   SavedView,
   Success,
   Summary,
+  TariffRunInput,
+  TariffSelection,
+  TariffSettingsInput,
+  TariffStudio,
   TestRoleInput,
   UploadConfirmation,
   UploadInput,
@@ -96,6 +101,409 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getGetTariffStudioUrl = (id: string,) => {
+
+
+
+
+  return `/api/plans/${id}/tariff`
+}
+
+export const getTariffStudio = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<TariffStudio> => {
+
+  return customFetch<TariffStudio>(getGetTariffStudioUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTariffStudioQueryKey = (id: string,) => {
+    return [
+    `/api/plans/${id}/tariff`
+    ] as const;
+    }
+
+
+export const getGetTariffStudioQueryOptions = <TData = Awaited<ReturnType<typeof getTariffStudio>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTariffStudio>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTariffStudioQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTariffStudio>>> = ({ signal }) => getTariffStudio(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTariffStudio>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetTariffStudioQueryResult = NonNullable<Awaited<ReturnType<typeof getTariffStudio>>>
+export type GetTariffStudioQueryError = ErrorType<unknown>
+
+
+
+export function useGetTariffStudio<TData = Awaited<ReturnType<typeof getTariffStudio>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTariffStudio>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetTariffStudioQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSaveTariffSettingsUrl = (id: string,) => {
+
+
+
+
+  return `/api/plans/${id}/tariff/settings`
+}
+
+export const saveTariffSettings = async (id: string,
+    tariffSettingsInput: TariffSettingsInput, options?: Parameters<typeof customFetch>[1]): Promise<TariffStudio> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<TariffStudio>(getSaveTariffSettingsUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(tariffSettingsInput)
+  }
+);}
+
+
+
+
+
+export const getSaveTariffSettingsMutationKey = () => ['saveTariffSettings'] as const;
+
+export const getSaveTariffSettingsMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveTariffSettings>>, TError,SaveTariffSettingsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveTariffSettings>>, TError,SaveTariffSettingsMutationVariables, TContext> => {
+
+const mutationKey = getSaveTariffSettingsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveTariffSettings>>, SaveTariffSettingsMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  saveTariffSettings(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveTariffSettingsMutationResult = NonNullable<Awaited<ReturnType<typeof saveTariffSettings>>>
+    export type SaveTariffSettingsMutationBody = BodyType<TariffSettingsInput>
+    export type SaveTariffSettingsMutationError = ErrorType<unknown>
+    export type SaveTariffSettingsMutationVariables = {id: string;data: BodyType<TariffSettingsInput>}
+
+    export const useSaveTariffSettings = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveTariffSettings>>, TError,SaveTariffSettingsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof saveTariffSettings>>,
+        TError,
+        SaveTariffSettingsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveTariffSettingsMutationOptions(options));
+    }
+
+export const getPreviewTariffUrl = (id: string,) => {
+
+
+
+
+  return `/api/plans/${id}/tariff/preview`
+}
+
+export const previewTariff = async (id: string,
+    tariffSettingsInput: TariffSettingsInput, options?: Parameters<typeof customFetch>[1]): Promise<PreviewTariff200> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<PreviewTariff200>(getPreviewTariffUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(tariffSettingsInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewTariffMutationKey = () => ['previewTariff'] as const;
+
+export const getPreviewTariffMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewTariff>>, TError,PreviewTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewTariff>>, TError,PreviewTariffMutationVariables, TContext> => {
+
+const mutationKey = getPreviewTariffMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewTariff>>, PreviewTariffMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  previewTariff(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewTariffMutationResult = NonNullable<Awaited<ReturnType<typeof previewTariff>>>
+    export type PreviewTariffMutationBody = BodyType<TariffSettingsInput>
+    export type PreviewTariffMutationError = ErrorType<unknown>
+    export type PreviewTariffMutationVariables = {id: string;data: BodyType<TariffSettingsInput>}
+
+    export const usePreviewTariff = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewTariff>>, TError,PreviewTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof previewTariff>>,
+        TError,
+        PreviewTariffMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewTariffMutationOptions(options));
+    }
+
+export const getCreateTariffRunUrl = (id: string,) => {
+
+
+
+
+  return `/api/plans/${id}/tariff/runs`
+}
+
+export const createTariffRun = async (id: string,
+    tariffRunInput: TariffRunInput, options?: Parameters<typeof customFetch>[1]): Promise<TariffStudio> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<TariffStudio>(getCreateTariffRunUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(tariffRunInput)
+  }
+);}
+
+
+
+
+
+export const getCreateTariffRunMutationKey = () => ['createTariffRun'] as const;
+
+export const getCreateTariffRunMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTariffRun>>, TError,CreateTariffRunMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTariffRun>>, TError,CreateTariffRunMutationVariables, TContext> => {
+
+const mutationKey = getCreateTariffRunMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTariffRun>>, CreateTariffRunMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  createTariffRun(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateTariffRunMutationResult = NonNullable<Awaited<ReturnType<typeof createTariffRun>>>
+    export type CreateTariffRunMutationBody = BodyType<TariffRunInput>
+    export type CreateTariffRunMutationError = ErrorType<unknown>
+    export type CreateTariffRunMutationVariables = {id: string;data: BodyType<TariffRunInput>}
+
+    export const useCreateTariffRun = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTariffRun>>, TError,CreateTariffRunMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createTariffRun>>,
+        TError,
+        CreateTariffRunMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateTariffRunMutationOptions(options));
+    }
+
+export const getSelectTariffRunUrl = (id: string,) => {
+
+
+
+
+  return `/api/plans/${id}/tariff/select`
+}
+
+export const selectTariffRun = async (id: string,
+    tariffSelection: TariffSelection, options?: Parameters<typeof customFetch>[1]): Promise<TariffStudio> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<TariffStudio>(getSelectTariffRunUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(tariffSelection)
+  }
+);}
+
+
+
+
+
+export const getSelectTariffRunMutationKey = () => ['selectTariffRun'] as const;
+
+export const getSelectTariffRunMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof selectTariffRun>>, TError,SelectTariffRunMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof selectTariffRun>>, TError,SelectTariffRunMutationVariables, TContext> => {
+
+const mutationKey = getSelectTariffRunMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof selectTariffRun>>, SelectTariffRunMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  selectTariffRun(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SelectTariffRunMutationResult = NonNullable<Awaited<ReturnType<typeof selectTariffRun>>>
+    export type SelectTariffRunMutationBody = BodyType<TariffSelection>
+    export type SelectTariffRunMutationError = ErrorType<unknown>
+    export type SelectTariffRunMutationVariables = {id: string;data: BodyType<TariffSelection>}
+
+    export const useSelectTariffRun = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof selectTariffRun>>, TError,SelectTariffRunMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof selectTariffRun>>,
+        TError,
+        SelectTariffRunMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSelectTariffRunMutationOptions(options));
+    }
 
 export const getGetPlanOutputsUrl = (id: string,) => {
 

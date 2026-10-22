@@ -183,6 +183,9 @@ importers:
       '@workspace/db':
         specifier: workspace:*
         version: link:../../lib/db
+      '@workspace/tariff-engine':
+        specifier: workspace:*
+        version: link:../../lib/tariff-engine
       cookie-parser:
         specifier: ^1.4.7
         version: 1.4.7
@@ -253,6 +256,9 @@ importers:
       '@workspace/baseline':
         specifier: workspace:*
         version: link:../../lib/baseline
+      '@workspace/tariff-engine':
+        specifier: workspace:*
+        version: link:../../lib/tariff-engine
     devDependencies:
       '@hookform/resolvers':
         specifier: ^3.10.0
@@ -684,6 +690,8 @@ importers:
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
+
+  lib/tariff-engine: {}
 
   scripts:
     devDependencies:

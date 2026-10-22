@@ -7,6 +7,166 @@
 import * as zod from 'zod';
 
 
+export const GetTariffStudioParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetTariffStudioResponse = zod.object({
+  "scenarios": zod.array(zod.object({
+  "code": zod.string(),
+  "name": zod.string(),
+  "version": zod.number().int(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "selectedRunId": zod.string().nullable()
+})),
+  "runs": zod.array(zod.object({
+  "id": zod.string(),
+  "scenarioCode": zod.string(),
+  "createdAt": zod.string(),
+  "engineVersion": zod.string(),
+  "stale": zod.boolean(),
+  "selected": zod.boolean(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "results": zod.record(zod.string(), zod.unknown())
+})),
+  "sourceHash": zod.string(),
+  "canEdit": zod.boolean(),
+  "canReview": zod.boolean(),
+  "locked": zod.boolean(),
+  "reference": zod.array(zod.record(zod.string(), zod.unknown())),
+  "diagnostics": zod.array(zod.string()),
+  "sourceData": zod.record(zod.string(), zod.unknown())
+})
+
+
+export const SaveTariffSettingsParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const SaveTariffSettingsBody = zod.object({
+  "scenarioCode": zod.string(),
+  "version": zod.number().int(),
+  "sourceHash": zod.string(),
+  "inputs": zod.record(zod.string(), zod.unknown())
+})
+
+export const SaveTariffSettingsResponse = zod.object({
+  "scenarios": zod.array(zod.object({
+  "code": zod.string(),
+  "name": zod.string(),
+  "version": zod.number().int(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "selectedRunId": zod.string().nullable()
+})),
+  "runs": zod.array(zod.object({
+  "id": zod.string(),
+  "scenarioCode": zod.string(),
+  "createdAt": zod.string(),
+  "engineVersion": zod.string(),
+  "stale": zod.boolean(),
+  "selected": zod.boolean(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "results": zod.record(zod.string(), zod.unknown())
+})),
+  "sourceHash": zod.string(),
+  "canEdit": zod.boolean(),
+  "canReview": zod.boolean(),
+  "locked": zod.boolean(),
+  "reference": zod.array(zod.record(zod.string(), zod.unknown())),
+  "diagnostics": zod.array(zod.string()),
+  "sourceData": zod.record(zod.string(), zod.unknown())
+})
+
+
+export const PreviewTariffParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const PreviewTariffBody = zod.object({
+  "scenarioCode": zod.string(),
+  "version": zod.number().int(),
+  "sourceHash": zod.string(),
+  "inputs": zod.record(zod.string(), zod.unknown())
+})
+
+export const PreviewTariffResponse = zod.record(zod.string(), zod.unknown())
+
+
+export const CreateTariffRunParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const CreateTariffRunBody = zod.object({
+  "scenarioCode": zod.string(),
+  "version": zod.number().int(),
+  "sourceHash": zod.string()
+})
+
+export const CreateTariffRunResponse = zod.object({
+  "scenarios": zod.array(zod.object({
+  "code": zod.string(),
+  "name": zod.string(),
+  "version": zod.number().int(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "selectedRunId": zod.string().nullable()
+})),
+  "runs": zod.array(zod.object({
+  "id": zod.string(),
+  "scenarioCode": zod.string(),
+  "createdAt": zod.string(),
+  "engineVersion": zod.string(),
+  "stale": zod.boolean(),
+  "selected": zod.boolean(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "results": zod.record(zod.string(), zod.unknown())
+})),
+  "sourceHash": zod.string(),
+  "canEdit": zod.boolean(),
+  "canReview": zod.boolean(),
+  "locked": zod.boolean(),
+  "reference": zod.array(zod.record(zod.string(), zod.unknown())),
+  "diagnostics": zod.array(zod.string()),
+  "sourceData": zod.record(zod.string(), zod.unknown())
+})
+
+
+export const SelectTariffRunParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const SelectTariffRunBody = zod.object({
+  "runId": zod.string(),
+  "version": zod.number().int()
+})
+
+export const SelectTariffRunResponse = zod.object({
+  "scenarios": zod.array(zod.object({
+  "code": zod.string(),
+  "name": zod.string(),
+  "version": zod.number().int(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "selectedRunId": zod.string().nullable()
+})),
+  "runs": zod.array(zod.object({
+  "id": zod.string(),
+  "scenarioCode": zod.string(),
+  "createdAt": zod.string(),
+  "engineVersion": zod.string(),
+  "stale": zod.boolean(),
+  "selected": zod.boolean(),
+  "inputs": zod.record(zod.string(), zod.unknown()),
+  "results": zod.record(zod.string(), zod.unknown())
+})),
+  "sourceHash": zod.string(),
+  "canEdit": zod.boolean(),
+  "canReview": zod.boolean(),
+  "locked": zod.boolean(),
+  "reference": zod.array(zod.record(zod.string(), zod.unknown())),
+  "diagnostics": zod.array(zod.string()),
+  "sourceData": zod.record(zod.string(), zod.unknown())
+})
+
+
 export const GetPlanOutputsParams = zod.object({
   "id": zod.coerce.string()
 })

@@ -4,6 +4,68 @@
  * Api
  * OpenAPI spec version: 1.0.0
  */
+export type TariffSettingsInputInputs = { [key: string]: unknown };
+
+export interface TariffSettingsInput {
+  scenarioCode: string;
+  version: number;
+  sourceHash: string;
+  inputs: TariffSettingsInputInputs;
+}
+
+export interface TariffRunInput {
+  scenarioCode: string;
+  version: number;
+  sourceHash: string;
+}
+
+export interface TariffSelection {
+  runId: string;
+  version: number;
+}
+
+export type TariffStudioScenariosItemInputs = { [key: string]: unknown };
+
+export type TariffStudioScenariosItem = {
+  code: string;
+  name: string;
+  version: number;
+  inputs: TariffStudioScenariosItemInputs;
+  /** @nullable */
+  selectedRunId: string | null;
+};
+
+export type TariffStudioRunsItemInputs = { [key: string]: unknown };
+
+export type TariffStudioRunsItemResults = { [key: string]: unknown };
+
+export type TariffStudioRunsItem = {
+  id: string;
+  scenarioCode: string;
+  createdAt: string;
+  engineVersion: string;
+  stale: boolean;
+  selected: boolean;
+  inputs: TariffStudioRunsItemInputs;
+  results: TariffStudioRunsItemResults;
+};
+
+export type TariffStudioReferenceItem = { [key: string]: unknown };
+
+export type TariffStudioSourceData = { [key: string]: unknown };
+
+export interface TariffStudio {
+  scenarios: TariffStudioScenariosItem[];
+  runs: TariffStudioRunsItem[];
+  sourceHash: string;
+  canEdit: boolean;
+  canReview: boolean;
+  locked: boolean;
+  reference: TariffStudioReferenceItem[];
+  diagnostics: string[];
+  sourceData: TariffStudioSourceData;
+}
+
 export type PlanOutputRequestFormat = typeof PlanOutputRequestFormat[keyof typeof PlanOutputRequestFormat];
 
 
@@ -609,6 +671,8 @@ export interface ViewInput {
   name: string;
   filters: ViewInputFilters;
 }
+
+export type PreviewTariff200 = { [key: string]: unknown };
 
 export type GetPlanOutputs200 = {
   outputs: PlanOutput[];

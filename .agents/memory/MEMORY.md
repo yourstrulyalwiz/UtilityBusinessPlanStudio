@@ -3,3 +3,4 @@
 - [Workbook imports](workbook-imports.md) — address XLSX rows explicitly; omitted blank rows make positional array indexing unsafe.
 - [Output scenario mapping](output-scenarios.md) — supplied Improvement data represents the primary plan case, never all three scenario forecasts.
 - [Portfolio scope](portfolio-scope.md) — multi-utility overview; map participation is intentionally limited to Tagbilaran for now.
+- [Tariff boundaries](tariff-boundaries.md) — cash recovery and legacy workbook reference must stay separate; exports use reviewed frozen runs.

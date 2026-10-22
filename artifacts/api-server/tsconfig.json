@@ -9,6 +9,7 @@
   },
   "include": ["src"],
   "references": [
+    {"path":"../../lib/tariff-engine"},
     {"path":"../../lib/baseline"},
     {
       "path": "../../lib/db"

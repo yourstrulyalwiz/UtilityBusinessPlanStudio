@@ -7,6 +7,7 @@ import { buildModel, isR, type Model } from "./model";
 import { renderDocx, tocEntries, type TocEntry } from "./render-docx";
 import { renderPptx } from "./render-pptx";
 import { svgToPng } from "./charts-svg";
+import {integrateTariff,type FrozenTariff} from "./tariff-model";
 
 export { buildModel } from "./model";
 export type { Model } from "./model";
@@ -56,6 +57,7 @@ async function headingPages(pdf: Buffer, dir: string, toc: TocEntry[]): Promise<
 const safe = (s: string) => s.normalize("NFKD").replace(/[^\w-]+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "") || "Plan";
 
 export interface GenerateInput {
+  tariffRun?: FrozenTariff | null;
   format: "docx" | "pdf" | "pptx"; workflow: unknown; utility: unknown; scenario: unknown;
   version: number; author: string; date: string;
 }
@@ -73,7 +75,7 @@ export function resolveScenario(workflow: unknown, scenario: unknown): Record<st
 }
 
 export async function generateOutput(inp: GenerateInput): Promise<{ buffer: Buffer; mime: string; filename: string; meta: { slideCount?: number; missing: number; overflowMovedToNotes?: number; maxBodyWords?: number; scenarioComputed: boolean } }> {
-  const m = buildModel({ workflow: inp.workflow, utility: inp.utility, scenario: resolveScenario(inp.workflow, inp.scenario), version: inp.version, author: inp.author, date: inp.date });
+  const m = integrateTariff(buildModel({ workflow: inp.workflow, utility: inp.utility, scenario: resolveScenario(inp.workflow, inp.scenario), version: inp.version, author: inp.author, date: inp.date }),inp.tariffRun);
   await normalizeLogo(m);
   if (inp.format === "pptx") {
     const r = await renderPptx(m);

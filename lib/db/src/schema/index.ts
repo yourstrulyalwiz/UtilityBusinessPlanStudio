@@ -20,4 +20,5 @@
 export * from "./auth";
 export * from "./studio";
 export * from "./modules";
+export * from "./tariff";
 export * from "./outputs";

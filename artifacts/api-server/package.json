@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:tariff": "pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/tariff-engine.test.ts",
     "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
     "build": "node ./build.mjs",
     "start": "node --enable-source-maps ./dist/index.mjs",
@@ -12,6 +13,7 @@
     "test:workflow": "pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/workflow.test.ts"
   },
   "dependencies": {
+    "@workspace/tariff-engine": "workspace:*",
     "@google-cloud/storage": "^8.4.0",
     "@workspace/api-zod": "workspace:*",
     "@workspace/baseline": "workspace:*",

@@ -20,7 +20,7 @@ import { useMe, errMsg, fmtDateTime } from "@/lib/app";
 import { moduleColor, moduleTone, statusLabel, reviewedCount, toTopic, isConflict, apiHref, stageProgress, PROGRESS_HELP } from "@/lib/modules";
 import { useToast } from "@/hooks/use-toast";
 import { M4View, M5View, M6View, M7View, M8View, ScenarioPanel, normalizeScenarios } from "@/components/module-views";
-import { WhatIfSimulator } from "@/components/simulator";
+import { TariffStudioPanel, TariffInputsSummary, TariffKpiPathways, TariffSelectionSummary } from "@/components/tariff-studio";
 import { HistoryPanel, Collapse, HISTORY_SOURCE, SourceProvider } from "@/components/plan-data";
 import { cn } from "@/lib/utils";
 
@@ -215,7 +215,8 @@ export default function ModulePage() {
             ) : (
               <div>
                 {frozen && <p className="mb-3 rounded-md bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{status === "approved" ? "Approved. Fields are frozen until a reviewer reopens the module." : "Ready for review. Fields are frozen until a reviewer approves or returns it."}</p>}
-                {View && <div className="mb-5 space-y-4"><View data={draft} />{num === 5 && <WhatIfSimulator />}</div>}
+                {num === 6 && <div className="mb-6"><TariffStudioPanel planId={planId} editable={editable && !pending} /></div>}
+                {View && <div className="mb-5 space-y-4">{num === 6 && <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B6678]">Source data (reference)</div>}<View data={draft} />{num === 5 && <TariffInputsSummary planId={planId} />}{num === 7 && <TariffKpiPathways planId={planId} />}{num === 8 && <TariffSelectionSummary planId={planId} />}</div>}
                 {View ? <Collapse title={editable ? "Edit supplied figures" : "All supplied fields"} sub="Full data tables; values are stored as entered" testid="collapse-edit-tables"><FieldEditor value={draft} example={plan.kind === "real" ? mod.data : mod.example} readOnly={!editable || pending} path={`m${num}`} onChange={(v) => { setDraft(v); setDirty(true); }} /></Collapse> : strat ? <StrategyEditor value={draft} readOnly={!editable || pending} onChange={(v) => { setDraft(v); setDirty(true); }} /> : assess ? <AssessmentEditor value={draft} readOnly={!editable || pending} onChange={(v) => { setDraft(v); setDirty(true); }} /> : <FieldEditor value={draft} example={plan.kind === "real" ? mod.data : mod.example} readOnly={!editable || pending} path={`m${num}`} onChange={(v) => { setDraft(v); setDirty(true); }} />}
               </div>
             )}

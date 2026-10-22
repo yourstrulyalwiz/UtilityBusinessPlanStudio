@@ -3,6 +3,7 @@
   "compileOnSave": false,
   "files": [],
   "references": [
+    { "path": "./lib/tariff-engine" },
     { "path": "./lib/baseline" },
     { "path": "./lib/replit-auth-web" },
     {
