@@ -96,3 +96,7 @@ Apply approved Tagbilaran editor/report improvements to the supplied example uti
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+
+## Training workbook
+
+- `tools/training-workbook/build_training_workbook.py` generates the blank branded Excel training workbook (`deliverables/Business_Plan_Studio_Training_Workbook.xlsx`) mirroring M1–M8. It needs openpyxl and Pillow (install to a temp target, e.g. `uv pip install --target /tmp/pylib openpyxl pillow`, then run with `PYTHONPATH=/tmp/pylib`). M1 definitions come from `baseline-definitions.json`, an export of `lib/baseline`; regenerate it if the baseline indicators change. Keep the workbook blank: no example or utility data.

@@ -64,3 +64,17 @@ type = "slides"
 title = "Business Plan Studio — Implementation Proposal.pptx"
 description = "Editable 10-slide deck presenting the tool and its pilot, adjust and replication roadmap."
 logical_id = "8f87f9c4-57ed-48f1-b5e5-8a6ffa502d72"
+
+[[outputs]]
+id = "-w0-lAVic8CniLRftmgqC"
+uri = "file://deliverables/Business_Plan_Studio_Training_Workbook.xlsx"
+type = "table"
+title = "Business Plan Studio — Training Workbook (blank, Excel)"
+description = "Blank branded workbook mirroring the Studio's eight modules for trainee exercises."
+logical_id = "83af2bac-2811-4fa5-b8d6-2545ec115818"
+content_hash = "sha256:eceff798df4c1e4932b5530dc11eb5ec0190b9abd900d146c85aceedf6117545"
+size = 121391
+mtime_ms = 1796069424891
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:ed85fe2d-b7eb-40e0-ac61-0b9d31058eb2/83af2bac-2811-4fa5-b8d6-2545ec115818/ea28885a-a58d-455d-9d9b-9afdc37610bf"
+storage_version_token = "1796069461065948"
+content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
