@@ -1,0 +1,82 @@
+[
+  {
+    "id": "9b95b6a6-e30f-4311-848c-48134b877399",
+    "position": 1,
+    "filepath": "src/pages/slides/Cover.tsx",
+    "title": "Urban Water and Sanitation Service Optimization — Business Plan Studio",
+    "description": "Urban Water and Sanitation Service Optimization — Business Plan Studio",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f6e1228d-05f1-44a7-9f2e-20226858a55a",
+    "position": 2,
+    "filepath": "src/pages/slides/WhyStudio.tsx",
+    "title": "Why a business plan studio",
+    "description": "Why a business plan studio",
+    "speakerNotes": ""
+  },
+  {
+    "id": "e9c53bad-ecb6-4fd4-b1a4-535ccc5d4bf8",
+    "position": 3,
+    "filepath": "src/pages/slides/Modules.tsx",
+    "title": "Eight modules, one plan",
+    "description": "Eight modules, one plan",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a46adbfa-c6be-498f-985f-957d79a59285",
+    "position": 4,
+    "filepath": "src/pages/slides/WhatItDoes.tsx",
+    "title": "What the tool does",
+    "description": "What the tool does",
+    "speakerNotes": ""
+  },
+  {
+    "id": "d993d434-8b40-4aee-a343-2065ee647c9c",
+    "position": 5,
+    "filepath": "src/pages/slides/DataToPlan.tsx",
+    "title": "From data to an approved business plan",
+    "description": "From data to an approved business plan",
+    "speakerNotes": ""
+  },
+  {
+    "id": "8834e458-80ce-4251-8679-c8bcca5e29f1",
+    "position": 6,
+    "filepath": "src/pages/slides/Roadmap.tsx",
+    "title": "Implementation roadmap",
+    "description": "Implementation roadmap",
+    "speakerNotes": ""
+  },
+  {
+    "id": "bf99d672-cac6-411e-be63-04d3f950d5ef",
+    "position": 7,
+    "filepath": "src/pages/slides/Pilot.tsx",
+    "title": "Phase 1 — Pilot (Q1 2027)",
+    "description": "Phase 1 — Pilot (Q1 2027)",
+    "speakerNotes": ""
+  },
+  {
+    "id": "821fe725-1278-4b93-9c4b-1e0c8c57a52d",
+    "position": 8,
+    "filepath": "src/pages/slides/AdjustReplicate.tsx",
+    "title": "Phase 2 — Adjust · Phase 3 — Replicate",
+    "description": "Phase 2 — Adjust · Phase 3 — Replicate",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a22ba76f-c90e-4f5b-9502-28bf5bbb3da9",
+    "position": 9,
+    "filepath": "src/pages/slides/WhatIsNeeded.tsx",
+    "title": "What is needed",
+    "description": "What is needed",
+    "speakerNotes": ""
+  },
+  {
+    "id": "b51a59c6-ec4c-4be6-b1e8-b84d41f6edf4",
+    "position": 10,
+    "filepath": "src/pages/slides/NextSteps.tsx",
+    "title": "Next steps",
+    "description": "Next steps",
+    "speakerNotes": ""
+  }
+]

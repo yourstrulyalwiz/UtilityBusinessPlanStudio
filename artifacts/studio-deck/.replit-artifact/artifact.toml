@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/studio-deck/"
+title = "Business Plan Studio — Implementation Proposal"
+description = "Editable deck presenting the Business Plan Studio and its pilot, adjust and replication roadmap"
+version = "1.0.0"
+id = "artifacts/studio-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/studio-deck/" ]
+localPort = 22891
+
+[services.development]
+run = "pnpm --filter @workspace/studio-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/studio-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/studio-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22891"
+BASE_PATH = "/studio-deck/"
