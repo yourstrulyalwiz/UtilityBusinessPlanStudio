@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business Plan Studio — Platform overview</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+:root { --navy:#323D4F; --deep:#29323F; --card:#3B475B; --line:#4A5770; --cyan:#1ED3D9; --lime:#D9E950; --orange:#FF6A0D;
+  --green:#70AD47; --light:#EEF2F6; --muted:#AEB8C6; --panel:#F7F9FB; --border:#E3E8EE; --txt2:#5B6678; --softc:#E4F8F9; --softw:#FFF1E8; --warn:#9A3A05; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { font-family: Inter, "Inter Variable", sans-serif; color:var(--navy); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page { width:297mm; height:210mm; position:relative; overflow:hidden; page-break-after:always; background:var(--panel); padding:15mm 16mm 15mm; display:flex; flex-direction:column; }
+.page.dark { background:var(--navy); color:var(--light); }
+.page::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2.2mm; background:linear-gradient(90deg,var(--cyan) 0 34%,var(--lime) 34% 67%,var(--orange) 67%); }
+.foot { position:absolute; bottom:6mm; left:16mm; right:16mm; display:flex; justify-content:space-between; font-size:7.5pt; color:var(--txt2); }
+.dark .foot { color:var(--muted); }
+.kicker { font-size:8pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#127A80; }
+.dark .kicker { color:var(--cyan); }
+h1 { font-size:40pt; line-height:1.05; font-weight:700; letter-spacing:-.02em; }
+h2 { font-size:22pt; font-weight:700; letter-spacing:-.01em; margin:2mm 0 1.5mm; }
+.lead { font-size:10.5pt; color:var(--txt2); max-width:200mm; line-height:1.45; }
+.dark .lead { color:var(--muted); }
+.row { display:flex; gap:7mm; }
+.grow { flex:1; min-width:0; min-height:0; }
+.row { min-height:0; }
+.card { background:#fff; border:1px solid var(--border); border-radius:3.5mm; padding:4.5mm 5mm; }
+.dark .card { background:var(--card); border-color:var(--line); }
+.card h3 { font-size:11pt; font-weight:700; margin-bottom:1.5mm; }
+.card p, li { font-size:9pt; line-height:1.42; color:var(--txt2); }
+.dark .card p, .dark li, .inv p, .inv li { color:var(--muted); }
+.big p, .big li { font-size:11pt !important; line-height:1.5; }
+.big li { margin:3.5mm 0 !important; }
+.big .num { font-size:34pt; }
+.inv { background:var(--navy) !important; border:none !important; color:var(--light); }
+ul.tick { list-style:none; }
+ul.tick li { padding-left:5mm; position:relative; margin:1.1mm 0; }
+ul.tick li::before { content:""; position:absolute; left:0; top:1.6mm; width:2.2mm; height:2.2mm; border-radius:50%; background:var(--cyan); }
+ul.tick.o li::before { background:var(--orange); }
+ul.tick.l li::before { background:var(--lime); }
+.badge { display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:9pt; color:var(--deep); border-radius:2mm; padding:1mm 2.4mm; }
+.shot { border-radius:3mm; overflow:hidden; box-shadow:0 2mm 7mm rgba(41,50,63,.22); border:1px solid #cfd6df; background:#fff; position:relative; }
+.shot img { display:block; width:100%; }
+.shot.fill { flex:1; min-height:0; margin-top:1mm; }
+.shot.fill img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top left; }
+.shot.main img { width:120.5%; margin-left:-20.5%; }
+.bar { height:1.2mm; width:22mm; background:var(--cyan); border-radius:1mm; margin:2.5mm 0 4mm; }
+.pill { display:inline-block; font-size:7.5pt; font-weight:600; padding:.7mm 2.2mm; border-radius:5mm; background:var(--softc); color:#127A80; margin:0 1mm 1mm 0; }
+.warnbox { background:var(--softw); color:var(--warn); border-radius:2.5mm; padding:3mm 4mm; font-size:8.5pt; line-height:1.4; }
+.infobox { background:var(--softc); color:#1F5F63; border-radius:2.5mm; padding:3mm 4mm; font-size:8.5pt; line-height:1.4; }
+.mhead { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.mhead .badge { font-size:10pt; padding:1.3mm 2.6mm; }
+.mhead h3 { font-size:13pt; margin:0; }
+.num { font-size:26pt; font-weight:700; line-height:1; }
+.small { font-size:8pt; color:var(--txt2); }
+.dark .small { color:var(--muted); }
+table { border-collapse:collapse; width:100%; font-size:8.6pt; }
+th { background:var(--navy); color:#fff; font-weight:600; padding:2mm 2.5mm; text-align:left; }
+td { padding:1.8mm 2.5mm; border-bottom:1px solid var(--border); color:var(--txt2); background:#fff; }
+td.c, th.c { text-align:center; }
+.y { color:#127A80; font-weight:700; }
+.n { color:#b9c1cc; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page dark" style="padding:18mm 20mm;">
+  <div style="display:flex;align-items:center;gap:4mm;">
+    <img src="img/brand-hub.svg" style="width:15mm;height:15mm;">
+    <div style="font-size:9pt;font-weight:700;letter-spacing:.16em;color:var(--muted);">BUSINESS PLAN STUDIO</div>
+  </div>
+  <div style="margin-top:24mm;max-width:150mm;">
+    <div class="kicker">Platform overview</div>
+    <h1 style="margin-top:4mm;">Urban Water and Sanitation Service Optimization</h1>
+    <div style="font-size:20pt;font-weight:700;color:var(--cyan);margin-top:4mm;">Business Plan Studio</div>
+    <p class="lead" style="margin-top:6mm;font-size:12pt;">One web platform to build, review and publish utility business plans — from baseline data to an approved plan, in eight modules.</p>
+  </div>
+  <div style="position:absolute;right:-18mm;top:30mm;width:150mm;transform:rotate(-4deg);" class="shot"><img src="img/thome.jpg"></div>
+  <div style="position:absolute;left:20mm;bottom:18mm;display:flex;gap:3mm;">
+    <span class="badge" style="background:var(--cyan)">8 modules</span>
+    <span class="badge" style="background:var(--lime)">3 scenarios</span>
+    <span class="badge" style="background:var(--orange);color:#fff">Tariff simulator</span>
+    <span class="badge" style="background:var(--card);color:var(--light)">Role-based review</span>
+  </div>
+</section>
+
+<!-- 2 WHY + WHAT -->
+<section class="page">
+  <div class="kicker">The challenge and the answer</div>
+  <h2>Why a business plan studio</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="card grow inv big">
+      <h3 style="color:var(--orange);font-size:14pt;">Today</h3>
+      <ul class="tick o" style="margin-top:2mm;">
+        <li>Plans live in disconnected spreadsheets and documents</li>
+        <li>Data gaps and assumptions are hard to trace</li>
+        <li>Tariff and financial analysis is hard to review and update</li>
+        <li>Versions and approvals are tracked by email</li>
+      </ul>
+    </div>
+    <div class="card big" style="flex:1.6;">
+      <h3 style="color:#127A80;font-size:14pt;">With the Studio</h3>
+      <div class="row" style="gap:7mm 4mm;margin-top:5mm;flex-wrap:wrap;">
+        <div style="width:47%"><div class="num" style="color:var(--navy)">1</div><p><b>Portfolio</b> of utilities with world map, progress and latest activity</p></div>
+        <div style="width:47%"><div class="num" style="color:var(--navy)">8</div><p><b>Independent modules</b>, worked in any order, each with guidance and examples</p></div>
+        <div style="width:47%"><div class="num" style="color:var(--navy)">22</div><p><b>Baseline indicators</b> calculated from editable variables, with performance levels</p></div>
+        <div style="width:47%"><div class="num" style="color:var(--navy)">3</div><p><b>Fixed scenarios</b> — Conservative, Base, Ambitious — plus a what-if tariff simulator</p></div>
+        <div style="width:47%"><div class="num" style="color:var(--navy)">4</div><p><b>Roles</b>: admins and TTLs review; editors draft; viewers read</p></div>
+        <div style="width:47%"><div class="num" style="color:var(--navy)">3</div><p><b>Output formats</b>: Word, PDF and an executive PowerPoint</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="infobox" style="margin-top:5mm;"><b>Core rule:</b> missing data stays visible — it is flagged as a gap, never filled with assumptions or borrowed example values.</div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>2</span></div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section class="page">
+  <div class="kicker">The workflow</div>
+  <h2>From data to an approved business plan</h2>
+  <div class="bar"></div>
+  <div class="row" style="gap:4mm;">
+    <div class="card grow" style="border-top:2mm solid var(--cyan)"><div class="small">STEP 1</div><h3>Register</h3><p>The admin registers a utility (or approves a TTL request). The plan is created with eight blank modules.</p></div>
+    <div class="card grow" style="border-top:2mm solid var(--lime)"><div class="small">STEP 2</div><h3>Enter &amp; document</h3><p>Data with sources and gaps. Save draft at any time.</p></div>
+    <div class="card grow" style="border-top:2mm solid var(--green)"><div class="small">STEP 3</div><h3>Analyse</h3><p>Performance, strategy, finances, tariffs and affordability.</p></div>
+    <div class="card grow" style="border-top:2mm solid var(--orange)"><div class="small">STEP 4</div><h3>Review</h3><p>Submit each module; reviewers approve or return it with comments.</p></div>
+    <div class="card grow" style="border-top:2mm solid var(--navy)"><div class="small">STEP 5</div><h3>Publish</h3><p>Generate the plan as Word, PDF and PowerPoint from the primary scenario.</p></div>
+  </div>
+  <div class="row" style="margin-top:6mm;flex:1;">
+    <div class="grow">
+      <h3 style="font-size:12pt;margin-bottom:2mm;">Module status and progress</h3>
+      <table>
+        <tr><th>Status</th><th>Meaning</th><th class="c">Progress</th></tr>
+        <tr><td><b>Not started</b></td><td>Nothing entered yet</td><td class="c">0%</td></tr>
+        <tr><td><b>Needs data</b></td><td>Waiting for information from the utility</td><td class="c">0%</td></tr>
+        <tr><td><b>In progress</b></td><td>Being drafted</td><td class="c">50%</td></tr>
+        <tr><td><b>Ready for review</b></td><td>Submitted; edits frozen until reviewed</td><td class="c">75%</td></tr>
+        <tr><td><b>Approved</b></td><td>Reviewed and approved (can be reopened)</td><td class="c">100%</td></tr>
+      </table>
+      <p class="small" style="margin-top:2mm;">Plan progress = average of the eight module milestones. It measures the workflow, not data completeness.</p>
+    </div>
+    <div class="shot grow main" style="height:76mm;"><img src="img/plan.jpg"></div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>3</span></div>
+</section>
+
+<!-- 4 ROLES -->
+<section class="page">
+  <div class="kicker">Who uses it</div>
+  <h2>Two perspectives, four roles</h2>
+  <div class="bar"></div>
+  <div class="row">
+    <div class="card grow inv">
+      <span class="badge" style="background:var(--cyan)">Global team</span>
+      <h3 style="margin-top:3mm;">Manages the tool</h3>
+      <ul class="tick"><li>Registers utilities and approves TTL requests</li><li>Invites people and assigns roles</li><li>Maintains the guidance library</li><li>Reviews submitted modules</li><li>Archives or permanently deletes utilities</li><li>Consults the audit history</li></ul>
+    </div>
+    <div class="card grow inv">
+      <span class="badge" style="background:var(--lime)">TTL · primary user</span>
+      <h3 style="margin-top:3mm;">Develops the plan</h3>
+      <ul class="tick l"><li>Populates the plan module by module</li><li>Builds the team for each utility</li><li>Submits, approves or returns modules</li><li>Runs the tariff simulator</li><li>Generates the plan outputs</li><li>Requests new utilities</li></ul>
+    </div>
+  </div>
+  <table style="margin-top:6mm;">
+    <tr><th>Permission</th><th class="c">Admin</th><th class="c">TTL</th><th class="c">Editor</th><th class="c">Viewer</th></tr>
+    <tr><td>Read modules and guidance</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Edit, save drafts and submit modules</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">–</td></tr>
+    <tr><td>Approve, return and reopen modules</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">–</td><td class="c n">–</td></tr>
+    <tr><td>Users, roles, utility requests, guidance editing, audit</td><td class="c y">✓</td><td class="c n">–</td><td class="c n">–</td><td class="c n">–</td></tr>
+  </table>
+  <p class="small" style="margin-top:2.5mm;">Role-specific onboarding guides each person on first use. Every save uses version checks so two people cannot overwrite each other silently.</p>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>4</span></div>
+</section>
+
+<!-- 5 PORTFOLIO -->
+<section class="page">
+  <div class="row" style="flex:1;">
+    <div style="width:88mm;">
+      <div class="kicker">Portfolio</div>
+      <h2>Every utility, one view</h2>
+      <div class="bar"></div>
+      <ul class="tick">
+        <li><b>World map</b> of participating utilities</li>
+        <li><b>Recently updated</b> plans and their progress</li>
+        <li><b>Headline figures</b>: utilities, countries, average progress, completed plans</li>
+        <li><b>Registry</b>: search, filters, saved views and CSV export</li>
+        <li><b>Utility profile</b>: country, service area, currency, plan year, TTL, logo and team</li>
+        <li><b>Recent history</b> of who changed what</li>
+        <li><b>Utility requests</b>: TTLs propose, admins approve or decline</li>
+        <li><b>Archive</b> or <b>delete</b> (only after typing the exact name)</li>
+      </ul>
+    </div>
+    <div class="grow" style="position:relative;">
+      <div class="shot" style="height:118mm;"><img src="img/thome.jpg"></div>
+      <div class="shot main" style="position:absolute;right:-6mm;bottom:-4mm;width:105mm;height:62mm;"><img src="img/plan.jpg"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>5</span></div>
+</section>
+
+<!-- 6 MODULE WORKSPACE -->
+<section class="page">
+  <div class="kicker">The workspace</div>
+  <h2>Eight modules, one plan — open in any order</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-content:start;">
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:var(--cyan)">M1</span> <b style="font-size:9.5pt">Utility baseline</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:#127A80;color:#fff">M2</span> <b style="font-size:9.5pt">Strategic direction</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:var(--lime)">M3</span> <b style="font-size:9.5pt">Utility assessment</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:var(--green)">M4</span> <b style="font-size:9.5pt">Goals, strategies &amp; actions</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:var(--orange);color:#fff">M5</span> <b style="font-size:9.5pt">Financial plan</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:#5A6780;color:#fff">M6</span> <b style="font-size:9.5pt">Tariffs &amp; affordability</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:var(--cyan)">M7</span> <b style="font-size:9.5pt">Implementation &amp; monitoring</b></div>
+      <div class="card" style="padding:3.5mm"><span class="badge" style="background:var(--lime)">M8</span> <b style="font-size:9.5pt">Review &amp; outputs</b></div>
+      <div class="card" style="grid-column:1/3;margin-top:2mm;">
+        <h3>Every module page has</h3>
+        <ul class="tick">
+          <li><b>Module bar</b> with status of all eight modules</li>
+          <li><b>Your module</b> tab and a separate <b>Reference example</b> tab</li>
+          <li><b>Save and review</b> panel: save draft, submit, approve, return with comment</li>
+          <li><b>Module guidance</b>: why it matters, guiding questions, tips and examples from different sectors</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shot main" style="width:150mm;height:150mm;"><img src="img/t1.jpg"></div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>6</span></div>
+</section>
+
+<!-- 7 M1 + M2 -->
+<section class="page">
+  <div class="kicker">Planning and strategy</div>
+  <h2>Know where the utility stands — and where it is going</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:var(--cyan)">M1</span><h3>Utility baseline</h3></div>
+      <p class="lead" style="font-size:9pt;">Editable source variables feed 22 indicators, each placed on a five-level scale.</p>
+      <div><span class="pill">Service coverage</span><span class="pill">Continuity</span><span class="pill">Water quality</span><span class="pill">NRW</span><span class="pill">Collection</span><span class="pill">EBITDA</span><span class="pill">Staffing</span><span class="pill">Customer service</span></div>
+      <div style="display:flex;gap:1mm;font-size:7.5pt;font-weight:700;">
+        <div style="flex:1;background:var(--softw);color:var(--warn);padding:1.5mm;border-radius:1mm;text-align:center">Elementary</div>
+        <div style="flex:1;background:#FBE3D3;color:var(--warn);padding:1.5mm;border-radius:1mm;text-align:center">Basic</div>
+        <div style="flex:1;background:var(--softc);color:#127A80;padding:1.5mm;border-radius:1mm;text-align:center">Good</div>
+        <div style="flex:1;background:var(--cyan);color:var(--deep);padding:1.5mm;border-radius:1mm;text-align:center">Well-performing</div>
+        <div style="flex:1;background:var(--lime);color:var(--deep);padding:1.5mm;border-radius:1mm;text-align:center">World-class</div>
+      </div>
+      <p class="small">Consistency checks flag conflicts (e.g. metered &gt; total connections). Missing variables show "No data".</p>
+      <div class="shot fill"><img src="img/t1_crop.jpg"></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:#127A80;color:#fff">M2</span><h3>Strategic direction</h3></div>
+      <p class="lead" style="font-size:9pt;">Vision, mission, SMART objectives and core values.</p>
+      <div class="row" style="gap:1.5mm;">
+        <div class="card grow" style="padding:2.5mm;border-top:1.5mm solid var(--cyan)"><b style="font-size:9pt">S</b><p>Specific result</p></div>
+        <div class="card grow" style="padding:2.5mm;border-top:1.5mm solid var(--lime)"><b style="font-size:9pt">M</b><p>KPI, baseline, target</p></div>
+        <div class="card grow" style="padding:2.5mm;border-top:1.5mm solid var(--orange)"><b style="font-size:9pt">A</b><p>Why achievable, owner</p></div>
+        <div class="card grow" style="padding:2.5mm;border-top:1.5mm solid var(--navy)"><b style="font-size:9pt">T</b><p>Deadline</p></div>
+      </div>
+      <p class="small">Unknown owners or deadlines stay blank until supplied. Objectives become the anchor for goals (M4) and KPIs (M7).</p>
+      <div class="shot fill"><img src="img/t2_crop.jpg"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>7</span></div>
+</section>
+
+<!-- 8 M3 + M4 -->
+<section class="page">
+  <div class="kicker">Diagnosis and action</div>
+  <h2>From findings to a costed action plan</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:var(--lime)">M3</span><h3>Utility assessment</h3></div>
+      <ul class="tick l">
+        <li><b>Overall messages</b> and up to five <b>priorities</b></li>
+        <li><b>Eight assessment areas</b> rated Critical → Strong, with findings and key indicators</li>
+        <li><b>SWOT</b> analysis</li>
+        <li><b>Data review notes</b> on gaps and inconsistencies</li>
+      </ul>
+      <p class="small">Judgements are authored, not auto-generated: if M1 changes, the Studio flags the conflict instead of rewriting it.</p>
+      <div class="shot fill"><img src="img/t3_crop.jpg"></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:var(--green)">M4</span><h3>Goals, strategies &amp; actions</h3></div>
+      <div style="display:flex;align-items:center;gap:1.5mm;font-size:8.5pt;font-weight:700;">
+        <span class="badge" style="background:#127A80;color:#fff">Objective</span>→<span class="badge" style="background:var(--cyan)">Goal + KPI target</span>→<span class="badge" style="background:var(--lime)">Strategy</span>→<span class="badge" style="background:var(--green)">Action</span>
+      </div>
+      <ul class="tick">
+        <li>Actions with type, owner, dates, funding, status and <b>CAPEX by year</b></li>
+        <li>CAPEX chart by action and year</li>
+        <li><b>Project charters</b> for major actions: mission, scope, risks, milestones, budget</li>
+      </ul>
+      <p class="small">Action CAPEX is compared with the M5 financial plan, never added twice.</p>
+      <div class="shot fill"><img src="img/t4_crop.jpg"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>8</span></div>
+</section>
+
+<!-- 9 M5 + M6 -->
+<section class="page">
+  <div class="kicker">Finance and tariffs</div>
+  <h2>Can the plan be paid for — and afforded?</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:var(--orange);color:#fff">M5</span><h3>Financial plan</h3></div>
+      <ul class="tick o">
+        <li>Historical collections, revenue and OPEX</li>
+        <li>CAPEX, OPEX, revenue requirement and financing mix</li>
+        <li>Projected income statement and ratios by scenario</li>
+      </ul>
+      <div class="warnbox">Projections are <b>supplied values</b>, not recalculated forecasts. Collections are not billings; partial-year data stays separate.</div>
+      <div class="shot fill"><img src="img/t5_crop.jpg"></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:#5A6780;color:#fff">M6</span><h3>Tariffs &amp; affordability</h3></div>
+      <ul class="tick">
+        <li>Tariff structure by customer class and block</li>
+        <li>Cost recovery: O&amp;M, debt service, full cost</li>
+        <li>Affordability: bill as share of household income</li>
+      </ul>
+      <div class="card" style="padding:3mm 4mm;">
+        <h3 style="font-size:10pt;">Three fixed scenarios</h3>
+        <div class="row" style="gap:2mm;margin-top:1.5mm;">
+          <span class="badge grow" style="background:var(--light)">Conservative</span>
+          <span class="badge grow" style="background:var(--cyan)">Base</span>
+          <span class="badge grow" style="background:var(--lime)">Ambitious</span>
+        </div>
+        <p style="margin-top:1.5mm;">Names are fixed; one is marked primary and drives the outputs.</p>
+      </div>
+      <div class="shot fill"><img src="img/t6_crop.jpg"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>9</span></div>
+</section>
+
+<!-- 10 TARIFF SIMULATOR -->
+<section class="page dark">
+  <div class="kicker">What-if analysis</div>
+  <h2>Tariff simulator · cash recovery</h2>
+  <div class="bar" style="background:var(--orange)"></div>
+  <p class="lead">Calculates the average tariff needed to cover cash requirements, with and without operational improvements.</p>
+  <div class="row" style="margin-top:5mm;">
+    <div class="card grow"><span class="badge" style="background:var(--cyan)">1</span><h3 style="margin-top:2mm;">Required tariff</h3><p>Demand, NRW, collection, OPEX, CAPEX, grants, loans, equity, debt service and cash reserve → required average tariff, O&amp;M break-even, financing shortfall, closing cash. Up to 10 years.</p></div>
+    <div class="card grow"><span class="badge" style="background:var(--lime)">2</span><h3 style="margin-top:2mm;">Operational improvements</h3><p>Test lower NRW, better collection or lower costs and see how much tariff increase they avoid.</p></div>
+    <div class="card grow"><span class="badge" style="background:var(--orange);color:#fff">3</span><h3 style="margin-top:2mm;">Structure &amp; affordability</h3><p>Block tariff bills by consumption level, compared with household income.</p></div>
+  </div>
+  <div class="row" style="margin-top:5mm;flex:1;">
+    <div class="shot fill grow"><img src="img/t6_crop.jpg"></div>
+    <div style="width:85mm;display:flex;flex-direction:column;">
+      <ul class="tick">
+        <li>Runs are <b>saved and versioned</b>; outputs use a reviewed, frozen run</li>
+        <li>Each result shows its formula and assumptions</li>
+        <li>Never overwrites the M5 plan or the three fixed scenarios</li>
+        <li>Depreciation is not a cash requirement</li>
+      </ul>
+      <div class="warnbox" style="margin-top:3mm;">Indicative cash recovery only — not regulatory approval or proof of affordability.</div>
+      <div class="shot fill" style="margin-top:4mm;"><img src="img/t6b_crop.jpg"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>10</span></div>
+</section>
+
+<!-- 11 M7 + M8 + OUTPUTS -->
+<section class="page">
+  <div class="kicker">Delivery</div>
+  <h2>Monitor the plan, then publish it</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:var(--cyan)">M7</span><h3>Implementation &amp; monitoring</h3></div>
+      <ul class="tick">
+        <li><b>KPI board</b>: formula, owner, frequency, baseline and five-year targets</li>
+        <li>Quarterly targets vs actuals with status</li>
+        <li>Tracking team, review meetings and milestones</li>
+      </ul>
+      <div class="shot fill"><img src="img/t7_crop.jpg"></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:3mm;">
+      <div class="mhead"><span class="badge" style="background:var(--lime)">M8</span><h3>Review &amp; outputs</h3></div>
+      <ul class="tick l">
+        <li>Executive summary and data review</li>
+        <li>Open issues and dissemination plan</li>
+        <li>Completeness checklist across modules</li>
+      </ul>
+      <div class="row" style="gap:2.5mm;">
+        <div class="card grow" style="text-align:center;padding:3mm;"><div class="num" style="font-size:15pt;color:#2B579A">DOCX</div><p>Full plan (Word)</p></div>
+        <div class="card grow" style="text-align:center;padding:3mm;"><div class="num" style="font-size:15pt;color:var(--orange)">PDF</div><p>A4 printable plan</p></div>
+        <div class="card grow" style="text-align:center;padding:3mm;"><div class="num" style="font-size:15pt;color:#127A80">PPTX</div><p>Executive deck</p></div>
+      </div>
+      <div class="infobox">Outputs use the primary scenario, carry a version, and mark missing data as <b>"Data needed"</b> — never filled in. Every figure traces back to reviewed data and calculation runs.</div>
+      <div class="shot fill"><img src="img/t8_crop.jpg"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>11</span></div>
+</section>
+
+<!-- 12 SUPPORT, GOVERNANCE, TRAINING -->
+<section class="page">
+  <div class="kicker">Support and governance</div>
+  <h2>Built-in guidance, traceability and training</h2>
+  <div class="bar"></div>
+  <div class="row" style="flex:1;">
+    <div class="grow" style="display:flex;flex-direction:column;gap:4mm;">
+      <div class="card"><h3>Help center</h3><p>Module guidance library with 21 topics — why it matters, guiding questions, practical recommendations and multi-sector examples. Admins edit it; TTLs read it.</p></div>
+      <div class="card"><h3>People &amp; roles</h3><p>Invite people, assign roles, deactivate accounts. Invitations link only to a verified matching email.</p></div>
+      <div class="card"><h3>Audit history &amp; notifications</h3><p>Every create, save, submit, approval and output is logged. Review decisions notify in-app.</p></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:4mm;">
+      <div class="card inv">
+        <h3 style="color:var(--cyan)">Data principles</h3>
+        <ul class="tick">
+          <li>No invented data: gaps stay visible</li>
+          <li>Reference examples kept separate from your utility's data</li>
+          <li>Sources and notes recorded with each figure</li>
+          <li>Approvals never carry over automatically</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Training kit</h3>
+        <p>An Excel training workbook mirrors the eight modules — same labels, statuses and calculations — so trainees practise offline while the trainer demonstrates the live Studio. A presentation deck introduces the implementation.</p>
+      </div>
+    </div>
+    <div class="shot main" style="width:78mm;height:140mm;"><img src="img/thelp.jpg"></div>
+  </div>
+  <div class="foot"><span>Business Plan Studio · Platform overview</span><span>12</span></div>
+</section>
+
+</body>
+</html>

@@ -78,3 +78,17 @@ mtime_ms = 1796069424891
 storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:ed85fe2d-b7eb-40e0-ac61-0b9d31058eb2/83af2bac-2811-4fa5-b8d6-2545ec115818/ea28885a-a58d-455d-9d9b-9afdc37610bf"
 storage_version_token = "1796069461065948"
 content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+[[outputs]]
+id = "Eaqp4qkdvvkNzi6RW_BPj"
+uri = "file://deliverables/Business_Plan_Studio_Platform_Overview.pdf"
+type = "pdf"
+title = "Business Plan Studio — Platform overview (PDF)"
+description = "12-page visual overview of the platform: workflow, roles, portfolio, the eight modules, tariff simulator, outputs and governance."
+logical_id = "5f93115c-0f41-48a8-9756-d11ec8e9a494"
+content_hash = "sha256:f7a09f665e31230cb393a99723c4874738cc573e9591818b69fea3a5e2a17c30"
+size = 2114550
+mtime_ms = 1796399310166
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:ed85fe2d-b7eb-40e0-ac61-0b9d31058eb2/5f93115c-0f41-48a8-9756-d11ec8e9a494/634c5fa6-4d94-42d6-8ea5-8ec1ada1f50a"
+storage_version_token = "1796399317115410"
+content_type = "application/pdf"
