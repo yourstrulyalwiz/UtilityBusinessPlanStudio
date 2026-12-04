@@ -92,3 +92,17 @@ mtime_ms = 1796399310166
 storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:ed85fe2d-b7eb-40e0-ac61-0b9d31058eb2/5f93115c-0f41-48a8-9756-d11ec8e9a494/634c5fa6-4d94-42d6-8ea5-8ec1ada1f50a"
 storage_version_token = "1796399317115410"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "Vh-zk2cPto3jmVWBW2Ub9"
+uri = "file://deliverables/Business_Plan_Studio_Platform_Overview.docx"
+type = "word_document"
+title = "Business Plan Studio — Platform overview (Word)"
+description = "Word version of the 12-page platform overview."
+logical_id = "c704ff64-1ab2-418b-8a08-ff9694869001"
+content_hash = "sha256:76b59e7151359700a75508da731964bfa6a57bae1d03b8a0c93651c5b2257f72"
+size = 2823064
+mtime_ms = 1796399438165
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:ed85fe2d-b7eb-40e0-ac61-0b9d31058eb2/c704ff64-1ab2-418b-8a08-ff9694869001/8e370f4c-fb5d-4024-8031-07bd5a9edd72"
+storage_version_token = "1796399459117789"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
